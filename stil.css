@@ -667,7 +667,8 @@ html[lang=ru] .yalniz-ky,html:not([lang=ru]) .yalniz-ru{display:none!important}
   .kutular.az .kutu b{font-size:16px}
 }
 @media (max-width:479px){
-  .kart .fiyat{font-size:15px}
-  .kart .fiyat small{font-size:11.5px}
-  .kart .fiyat.yok{font-size:12.5px;white-space:normal;line-height:1.25}
+  .kart .kart-alt{padding-right:0}
+  .kart .fiyat{font-size:16px}
+  .kart .kart-muddet{min-height:42px;padding-right:46px;display:flex;align-items:center;gap:4px}
+  .kart .fiyat.yok{font-size:12.5px;white-space:normal;line-height:1.25;min-height:42px;padding-right:46px;display:flex;align-items:center}
 }
