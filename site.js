@@ -63,7 +63,7 @@ function oynobalaBaslat() {
 
   const urunBul = kod => URUNLER.find(u => u.kod === kod);
   const fiyatli = u => MODEL[u.model].fiyat && u.secenekler.length > 0;
-  const enUcuz = u => Math.min(...u.secenekler.map(s => s.fiyat));
+  const enUcuz = u => { const a = u.secenekler.filter(s => !s.ek); return Math.min(...(a.length ? a : u.secenekler).map(s => s.fiyat)); };
   const fiyatYazi = u => u.secenekler.length > 1 ? (T.ot || "") + som(enUcuz(u)) + T.dan : som(enUcuz(u));
   const rozet = m => `<span class="rozet ton-${esc(MODEL[m].ton || "gri")}">${esc(MODEL[m].ad)}</span>`;
   const waLink = metin => "https://wa.me/" + (HAM.whatsapp || "") + "?text=" + encodeURIComponent(metin);
@@ -268,7 +268,8 @@ function oynobalaBaslat() {
   function resmeGit(src, yumusak = true) {
     const i = resimler.indexOf(src); if (i < 0) return;
     const iz = $("galeri-iz");
-    iz.scrollTo({ left: i * iz.clientWidth, behavior: yumusak ? "smooth" : "auto" });
+    const yakin = Math.abs(i - iz.scrollLeft / Math.max(1, iz.clientWidth)) <= 1.5;
+    iz.scrollTo({ left: i * iz.clientWidth, behavior: yumusak && yakin ? "smooth" : "instant" });
     noktaGuncelle(i);
   }
 
@@ -303,7 +304,7 @@ function oynobalaBaslat() {
       if (u.secenekler.length > 1) {
         h += `<span class="etiket" id="et-tur">${esc(T.tur_tanda)}</span><div class="secenekler" role="radiogroup" aria-labelledby="et-tur">` +
           u.secenekler.map((s, i) => `<button type="button" class="secenek" role="radio" data-i="${i}" aria-checked="${i === sec}">
-            ${s.resim ? `<img src="${esc(s.resim)}" alt="" width="44" height="44">` : ""}
+            ${s.resim ? `<img src="${esc(s.resim)}" alt="" width="64" height="64">` : ""}
             <span class="s-yazi"><span class="s-ad">${esc(s.ad)}</span>${s.alt ? `<small>${esc(s.alt)}</small>` : ""}</span>
             <span class="s-fiyat">${som(s.fiyat)}</span><span class="s-isaret" aria-hidden="true"></span></button>`).join("") + `</div>`;
       } else {
