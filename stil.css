@@ -666,7 +666,7 @@ html[lang=ru] .yalniz-ky,html:not([lang=ru]) .yalniz-ru{display:none!important}
   .kutular.az .kutu-ikon{width:120px;height:120px}
   .kutular.az .kutu b{font-size:16px}
 }
-@media (max-width:479px){
+@media (max-width:1100px){
   .kart .kart-alt{padding-right:0}
   .kart .fiyat{font-size:16px}
   .kart .kart-muddet{min-height:42px;padding-right:46px;display:flex;align-items:center;gap:4px}
