@@ -1,0 +1,30 @@
+{
+  "name": "Ойнобала: балдарга кызыктуу оюнчуктар",
+  "short_name": "Ойнобала",
+  "lang": "ky",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFC93C",
+  "icons": [
+    {
+      "src": "ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "ikon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "description": "Балдарга кызыктуу оюнчуктар. WhatsApp аркылуу заказ."
+}
